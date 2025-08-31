@@ -19,6 +19,7 @@ fun KonanTarget.binaryFormat() = when (family) {
     Family.ANDROID -> BinaryFormat.ELF
     Family.LINUX -> BinaryFormat.ELF
     Family.MINGW -> BinaryFormat.PE_COFF
+    Family.XTENSA -> BinaryFormat.ELF
 }
 
 fun KonanTarget.pointerBits() = when (architecture) {
@@ -26,6 +27,7 @@ fun KonanTarget.pointerBits() = when (architecture) {
     Architecture.X86 -> 32
     Architecture.ARM64 -> if (this == KonanTarget.WATCHOS_ARM64) 32 else 64
     Architecture.ARM32 -> 32
+    Architecture.RISCV -> 32
 }
 
 fun KonanTarget.supportsLibBacktrace(): Boolean =
@@ -73,11 +75,13 @@ fun KonanTarget.supportsIosCrashLog(): Boolean = when (this) {
  */
 fun KonanTarget.supports64BitAtomics(): Boolean = when (architecture) {
     Architecture.ARM32 -> false
+    Architecture.RISCV -> false
     Architecture.X86, Architecture.ARM64, Architecture.X64 -> true
 } && this != KonanTarget.WATCHOS_ARM64
 
 fun KonanTarget.supportsUnalignedAccess(): Boolean = when (architecture) {
     Architecture.ARM32 -> false
+    Architecture.RISCV -> false
     Architecture.X86, Architecture.ARM64, Architecture.X64 -> true
 } && this != KonanTarget.WATCHOS_ARM64
 

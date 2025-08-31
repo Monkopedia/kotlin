@@ -25,6 +25,8 @@ internal fun Type.isStret(target: KonanTarget): Boolean {
         Architecture.X86 -> DarwinX86AbiInfo()
 
         Architecture.ARM32 -> DarwinArm32AbiInfo(target)
+
+        Architecture.RISCV -> error("RISCV is not supported")
     }
     return abiInfo.shouldUseStret(unwrappedType)
 }

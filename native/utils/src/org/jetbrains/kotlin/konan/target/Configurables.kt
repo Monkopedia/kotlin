@@ -131,6 +131,7 @@ interface GccConfigurables : Configurables, ClangFlags {
 }
 
 interface AndroidConfigurables : Configurables, ClangFlags
+interface XtensaConfigurables : Configurables, ClangFlags
 
 interface WasmConfigurables : Configurables, ClangFlags, LldFlags
 
