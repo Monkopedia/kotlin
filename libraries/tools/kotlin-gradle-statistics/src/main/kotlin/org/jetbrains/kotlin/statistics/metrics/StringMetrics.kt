@@ -43,6 +43,7 @@ enum class StringMetrics(val type: StringOverridePolicy, val anonymization: Stri
                 "tvos_arm64",
                 "tvos_x64",
                 "tvos_simulator_arm64",
+                "xtensa",
                 "linux_arm32_hfp",
                 "linux_arm64",
                 "linux_x64",

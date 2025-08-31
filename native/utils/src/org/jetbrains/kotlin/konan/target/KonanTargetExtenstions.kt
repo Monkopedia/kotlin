@@ -52,6 +52,7 @@ fun KonanTarget.hasFoundationFramework(): Boolean = family.isAppleFamily
 fun KonanTarget.hasUIKitFramework(): Boolean = family == Family.IOS || family == Family.TVOS
 fun KonanTarget.supports64BitMulOverflow(): Boolean = when (this) {
     is KonanTarget.LINUX_ARM32_HFP -> false
+    is KonanTarget.XTENSA -> false
     is KonanTarget.ANDROID_ARM32 -> false
     is KonanTarget.ANDROID_X86 -> false
     else -> true
@@ -87,6 +88,7 @@ fun KonanTarget.supportsUnalignedAccess(): Boolean = when (architecture) {
 
 fun KonanTarget.needSmallBinary() = when {
     family == Family.WATCHOS -> true
+    family == Family.XTENSA -> true
     family.isAppleFamily -> architecture == Architecture.ARM32
     else -> false
 }

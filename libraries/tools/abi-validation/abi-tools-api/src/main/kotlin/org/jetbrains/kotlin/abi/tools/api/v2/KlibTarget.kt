@@ -117,6 +117,7 @@ internal val konanTargetNameMapping = mapOf(
     "watchos_x64" to "watchosX64",
     "watchos_simulator_arm64" to "watchosSimulatorArm64",
     "watchos_device_arm64" to "watchosDeviceArm64",
+    "xtensa" to "xtensa",
     "tvos_arm64" to "tvosArm64",
     "tvos_x64" to "tvosX64",
     "tvos_simulator_arm64" to "tvosSimulatorArm64",
