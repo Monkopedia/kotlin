@@ -27,6 +27,19 @@ import org.jetbrains.kotlin.konan.target.DEPRECATED_TARGET_MESSAGE
 @KotlinGradlePluginPublicDsl
 interface KotlinTargetContainerWithPresetFunctions : KotlinTargetsContainer {
 
+    fun xtensa(
+        name: String = "xtensa",
+        configure: KotlinNativeTarget.() -> Unit = { }
+    ): KotlinNativeTarget
+
+    fun xtensa() = xtensa { }
+
+    fun xtensa(name: String) = xtensa(name) { }
+
+    fun xtensa(name: String, configure: Action<KotlinNativeTarget>) = xtensa(name) { configure.execute(this) }
+
+    fun xtensa(configure: Action<KotlinNativeTarget>) = xtensa { configure.execute(this) }
+
     fun jvm(
         name: String = "jvm",
         configure: KotlinJvmTarget.() -> Unit = { }
@@ -418,6 +431,17 @@ internal abstract class DefaultKotlinTargetContainerWithPresetFunctions @Inject 
     val presets: NamedDomainObjectCollection<InternalKotlinTargetPreset<*>> =
         objectFactory.domainObjectContainer(InternalKotlinTargetPreset::class.java)
 
+    override fun xtensa(
+        name: String,
+        configure: KotlinNativeTarget.() -> Unit
+    ): KotlinNativeTarget =
+        configureOrCreate(
+            name,
+            @Suppress("DEPRECATION_ERROR")
+            presets.getByName("xtensa") as KotlinNativeTargetPreset,
+            configure
+        )
+
     override fun jvm(
         name: String,
         configure: KotlinJvmTarget.() -> Unit
@@ -440,7 +464,6 @@ internal abstract class DefaultKotlinTargetContainerWithPresetFunctions @Inject 
             presets.getByName("android") as KotlinAndroidTargetPreset,
             configure
         )
-
 
     override fun androidNativeX64(
         name: String,

@@ -49,6 +49,7 @@ internal object TargetHierarchy {
                 Node("androidNativeX86"),
                 Node("androidNativeX64")
             ),
+            Node("xtensa"),
             Node(
                 "apple",
                 Node(

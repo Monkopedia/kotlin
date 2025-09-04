@@ -294,6 +294,7 @@ kotlin {
     wasmWasi {
         commonWasmTargetConfiguration()
     }
+    xtensa()
 
     if (kotlinBuildProperties.isInIdeaSync) {
         val hostOs = System.getProperty("os.name")

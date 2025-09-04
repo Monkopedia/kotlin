@@ -70,6 +70,30 @@ interface KotlinMultiplatformSourceSetConventions {
     val NamedDomainObjectContainer<KotlinSourceSet>.commonTest: NamedDomainObjectProvider<KotlinSourceSet>
 
     /**
+     * Static accessor for shared kotlin Source Set between all declared xtensa targets.
+     * Declare at least one of the targets mentioned above to access this source set.
+     * If no targets were declared, accessing this source set will cause a runtime error during configuration time.
+     *
+     * Sample:
+     *
+     * ```kotlin
+     * kotlin {
+     *    linuxX64()
+     *    iosX64()
+     *
+     *    sourceSets {
+     *      xtensaMain.dependencies {
+     *          // Add xtensaMain dependencies here
+     *      }
+     *    }
+     * }
+     * ```
+     *
+     * @since 1.9.20
+     */
+    val NamedDomainObjectContainer<KotlinSourceSet>.xtensaMain: NamedDomainObjectProvider<KotlinSourceSet>
+
+    /**
      * Static accessor for shared kotlin Source Set between all declared native targets.
      * Declare at least one of the targets mentioned above to access this source set.
      * If no targets were declared, accessing this source set will cause a runtime error during configuration time.
